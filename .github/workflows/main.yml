@@ -1,0 +1,32 @@
+name: Lint Code
+
+on: [push, workflow_dispatch]
+
+jobs:
+  lint_python:
+    name: Lint Python
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install flake8
+        run: pip install flake8
+      - name: Run flake8 on Django app
+        run: flake8 --select=E9,F63,F7,F82 --show-source --statistics server/djangoapp
+
+  lint_javascript:
+    name: Lint JavaScript
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Install JSHint
+        run: npm install -g jshint
+      - name: Run JSHint on app.js
+        run: |
+          echo '{"esversion": 11, "node": true, "undef": false, "asi": true}' > .jshintrc
+          jshint --config .jshintrc server/database/app.js
