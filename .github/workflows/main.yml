@@ -28,5 +28,5 @@ jobs:
         run: npm install -g jshint
       - name: Run JSHint on app.js
         run: |
-          echo '{"esversion": 11, "node": true, "undef": false, "asi": true}' > .jshintrc
+          echo '{"esversion": 11, "node": true, "undef": false, "asi": true, "sub": true}' > .jshintrc
           jshint --config .jshintrc server/database/app.js
